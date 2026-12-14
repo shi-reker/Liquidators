@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1789716851033385753}
   - component: {fileID: 3051283531006495643}
   - component: {fileID: 6059580210641909088}
+  - component: {fileID: 6193200933332592758}
   m_Layer: 0
   m_Name: Circle Unit
   m_TagString: Untagged
@@ -5492,3 +5493,17 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &6193200933332592758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2515915914580290508}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85dd0e9769ea29281a322b3c78a6a0a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
+  type: {fileID: 11400000, guid: 7ba79292fef4268a5bcd03ef27aa9c91, type: 2}
+  currentTile: {fileID: 0}

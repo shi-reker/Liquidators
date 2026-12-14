@@ -1,7 +1,9 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 public class World_Generator : MonoBehaviour
 {
+    [SerializeField] Unit_Spawner unitSpawner;
     [SerializeField] Tile tile;
     [SerializeField] Tile_base[] possibleTypes;
     [SerializeField] int width = 10;
@@ -11,6 +13,7 @@ public class World_Generator : MonoBehaviour
     const float Sqrt3Over2 = 0.8660254f;
 
     public Tile[] tiles; // W x H
+    public List<Tile> startCandidates = new List<Tile>();
 
     void Start(){
         tiles = new Tile[width * height];
@@ -49,7 +52,13 @@ public class World_Generator : MonoBehaviour
                 for (int i = 0; i < 6; i++)
                     sides[i] = possibleTypes[UnityEngine.Random.Range(0, possibleTypes.Length)];
                 newTile.Setup(possibleTypes[UnityEngine.Random.Range(0, possibleTypes.Length)], sides);
+                if(newTile.Center.type == Tile_base.TileType.PLAINS){
+                    startCandidates.Add(newTile);
+                }
             }
         }
+        
+        Tile firstTile = startCandidates[UnityEngine.Random.Range(0, startCandidates.Count-1)];
+        unitSpawner.Setup(firstTile);
     }
 }

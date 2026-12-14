@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Forest
   m_EditorClassIdentifier: Assembly-CSharp::Tile_base
   displayName: Forest
+  type: 1
   sprite: {fileID: 0}
-  tint: {r: 0.012548926, g: 0.8867924, b: 0.11091097, a: 1}
+  tint: {r: 0, g: 0.5377358, b: 0.058449563, a: 1}
   value: 0

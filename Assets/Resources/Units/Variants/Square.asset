@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42232740fb1a30e5d8a309d8c615faf3, type: 3}
+  m_Name: Square
+  m_EditorClassIdentifier: Assembly-CSharp::Unit_base
+  displayName: square unit
+  model: {fileID: 5004401218740130536, guid: 49e2d1b8a47adcc5aa7c2bffa5bec6ad, type: 3}
+  tint: {r: 0.18267792, g: 0.5849056, b: 0.08001069, a: 1}
+  power: 1
+  level: 1
+  type: 0

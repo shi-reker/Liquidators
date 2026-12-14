@@ -16,6 +16,7 @@ public class Tile : MonoBehaviour{
 
     public Tile_base Center { get; private set; }
     public Tile_base[] Sides { get; private set; } = new Tile_base[6];
+    public Unit currentUnit { get; set; } = null;
 
     void Awake()
     {
@@ -58,7 +59,7 @@ public class Tile : MonoBehaviour{
     }
 
     public void OnSelected(Vector3 direction){
-        transform.position += direction * 0.2f;
+        transform.position += direction * 0.1f;
     }
 
     public void SetHighlighted(bool on){
@@ -72,7 +73,7 @@ public class Tile : MonoBehaviour{
         for (int i = 0; i < 6; i++){
             // Corners sit 30° off the edge midpoints used by the side slots
             float rad = (startAngle + 60f * i) * Mathf.Deg2Rad;
-            outline.SetPosition(i, new Vector3(Mathf.Cos(rad) * outlineRadius, slotHeight + 0.01f, Mathf.Sin(rad) * outlineRadius));
+            outline.SetPosition(i, new Vector3(Mathf.Cos(rad) * outlineRadius, slotHeight, Mathf.Sin(rad) * outlineRadius));
         }
     }
 }

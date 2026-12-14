@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 5603271395544866806}
   - component: {fileID: 1981896552975748576}
   - component: {fileID: 5666787317700603783}
+  - component: {fileID: 5156502560173708470}
   m_Layer: 0
   m_Name: Noble Unit
   m_TagString: Untagged
@@ -572,3 +573,16 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3650163357199510393}
   m_Mesh: {fileID: 0}
+--- !u!114 &5156502560173708470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3650163357199510393}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85dd0e9769ea29281a322b3c78a6a0a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
+  type: {fileID: 11400000, guid: 9de420ca45692bd969a1064634663db7, type: 2}

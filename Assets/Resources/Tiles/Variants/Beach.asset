@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Beach
   m_EditorClassIdentifier: Assembly-CSharp::Tile_base
   displayName: Beach
+  type: 3
   sprite: {fileID: 0}
-  tint: {r: 0.9589735, g: 1, b: 0.5235849, a: 1}
+  tint: {r: 1, g: 0.9901909, b: 0.5803922, a: 1}
   value: 0

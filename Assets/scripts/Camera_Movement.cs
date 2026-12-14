@@ -5,10 +5,10 @@ public class Camera_Movement : MonoBehaviour
 {
     [SerializeField] Camera cam;
     [SerializeField] float groundHeight = .5f; // Y of the tile tops
-    [SerializeField] float cameraSpeed = 4f;
+    [SerializeField] float cameraSpeed = 14f;
     [SerializeField] float zoomSpeed = 4f;
     [SerializeField] float minHeight = 2f;
-    [SerializeField] float maxHeight = 15f;
+    [SerializeField] float maxHeight = 8f;
 
     Vector3 grabPoint;
     float currentZoom = 0f;

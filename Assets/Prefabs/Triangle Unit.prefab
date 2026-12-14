@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 3859453690809665079}
   - component: {fileID: 8076081295290532470}
   - component: {fileID: 7492641774977458505}
+  - component: {fileID: 2726687979327822605}
   m_Layer: 0
   m_Name: Triangle Unit
   m_TagString: Untagged
@@ -429,3 +430,16 @@ MeshCollider:
   m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: 0}
+--- !u!114 &2726687979327822605
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5514605936489797985}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85dd0e9769ea29281a322b3c78a6a0a4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Unit
+  type: {fileID: 11400000, guid: eed44ad75e91fcc80a883d5f9409e8d4, type: 2}

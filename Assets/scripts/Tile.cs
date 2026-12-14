@@ -1,38 +1,39 @@
 using UnityEngine;
 
-public class Tile : MonoBehaviour
-{
-    [SerializeField] SpriteRenderer centerSlot;
+public class Tile : MonoBehaviour{
+    
     [SerializeField] SpriteRenderer[] sideSlots = new SpriteRenderer[6];
 
     [Header("Layout (used by Arrange Slots)")]
     [SerializeField] float sideRadius = 0.7f;   // distance from center to side slots
-    [SerializeField] float slotHeight = 0.51f;  // just above the top face of your hex
+    [SerializeField] float slotHeight = 0.512f;  // just above the top face of your hex
     [SerializeField] float startAngle = 0f;     // 0 for pointy-top, 30 for flat-top
+
+    [Header("Highlight")]
+    [SerializeField] LineRenderer outline;
+    [SerializeField] float outlineRadius = 0.7f;
+    [SerializeField] SpriteRenderer centerSlot;
 
     public Tile_base Center { get; private set; }
     public Tile_base[] Sides { get; private set; } = new Tile_base[6];
 
-    public void SetCenter(Tile_base type)
+    void Awake()
     {
-        Center = type;
-        Apply(centerSlot, type);
+        BuildOutline();
+        SetHighlighted(false);
+    }
+    
+    public void Setup(Tile_base center, Tile_base[] sides){
+        Center = center;
+        Apply(centerSlot, center);
+        
+        for (int i = 0; i < sideSlots.Length; i++){
+            Sides[i] = sides[i];
+            Apply(sideSlots[i], sides[i]);
+        }
     }
 
-    public void SetSide(int index, Tile_base type)
-    {
-        Sides[index] = type;
-        Apply(sideSlots[index], type);
-    }
-
-    public void Setup(Tile_base center, Tile_base[] sides)
-    {
-        SetCenter(center);
-        for (int i = 0; i < 6; i++) SetSide(i, sides[i]);
-    }
-
-    static void Apply(SpriteRenderer slot, Tile_base type)
-    {
+    static void Apply(SpriteRenderer slot, Tile_base type){
         slot.enabled = type != null;
         if (type == null) return;
         if(type.sprite != null){
@@ -43,18 +44,35 @@ public class Tile : MonoBehaviour
 
     // Right-click the component header in the Inspector to run this once, in the editor
     [ContextMenu("Arrange Slots")]
-    void ArrangeSlots()
-    {
+    void ArrangeSlots(){
         centerSlot.transform.localPosition = new Vector3(0, slotHeight, 0);
         centerSlot.transform.localRotation = Quaternion.Euler(90, 0, 0);
 
-        for (int i = 0; i < 6; i++)
-        {
+        for (int i = 0; i < 6; i++){
             float angle = startAngle + 60f * i;
             float rad = angle * Mathf.Deg2Rad;
             var t = sideSlots[i].transform;
             t.localPosition = new Vector3(Mathf.Cos(rad) * sideRadius, slotHeight, Mathf.Sin(rad) * sideRadius);
             t.localRotation = Quaternion.Euler(0, -angle, 0) * Quaternion.Euler(90, 0, 0);
+        }
+    }
+
+    public void OnSelected(Vector3 direction){
+        transform.position += direction * 0.2f;
+    }
+
+    public void SetHighlighted(bool on){
+        outline.enabled = on;
+    }
+
+    void BuildOutline(){
+        outline.useWorldSpace = false;
+        outline.loop = true;
+        outline.positionCount = 6;
+        for (int i = 0; i < 6; i++){
+            // Corners sit 30° off the edge midpoints used by the side slots
+            float rad = (startAngle + 60f * i) * Mathf.Deg2Rad;
+            outline.SetPosition(i, new Vector3(Mathf.Cos(rad) * outlineRadius, slotHeight + 0.01f, Mathf.Sin(rad) * outlineRadius));
         }
     }
 }

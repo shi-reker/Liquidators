@@ -4,13 +4,14 @@ using UnityEngine.InputSystem;
 public class Camera_Movement : MonoBehaviour
 {
     [SerializeField] Camera cam;
-    [SerializeField] float groundHeight = .12f; // Y of the tile tops
+    [SerializeField] float groundHeight = .5f; // Y of the tile tops
     [SerializeField] float cameraSpeed = 4f;
     [SerializeField] float zoomSpeed = 4f;
     [SerializeField] float minHeight = 2f;
     [SerializeField] float maxHeight = 15f;
 
     Vector3 grabPoint;
+    float currentZoom = 0f;
 
     void Awake(){
         if (cam == null) cam = Camera.main;
@@ -25,18 +26,22 @@ public class Camera_Movement : MonoBehaviour
 
         CheckMouseDrag(mouse);
         CheckWASD(wasd);
-        CheckZoom(mouse);
+        CheckZoom(mouse.scroll.ReadValue().y);
     }
 
     void CheckMouseDrag(Mouse mouse){
+        currentZoom = cam.transform.position.y;
         if (mouse.rightButton.wasPressedThisFrame){
             if (TryGetGroundPoint(out Vector3 p)){
                 grabPoint = p;
+                // print(transform.position);
             }
         }
         else if (mouse.rightButton.isPressed){
             if (TryGetGroundPoint(out Vector3 current)){
                 transform.position += grabPoint - current;
+                transform.position = new Vector3(transform.position.x, currentZoom, transform.position.z);
+                // print(transform.position);
             }
         }
     }
@@ -51,17 +56,16 @@ public class Camera_Movement : MonoBehaviour
         transform.position += move * cameraSpeed * Time.fixedDeltaTime;
     }
 
-    void CheckZoom(Mouse mouse){
-        float scroll = mouse.scroll.ReadValue().y;
+    void CheckZoom(float scroll){
         if (scroll != 0){
             // Step is proportional to distance, so zoom slows down as you get close
             Vector3 moveBy = transform.forward * scroll * zoomSpeed * Time.fixedDeltaTime;
             Vector3 newPos = transform.position + moveBy;
 
-            if (newPos.y >= minHeight && newPos.y <= maxHeight)
+            if (newPos.y >= minHeight && newPos.y <= maxHeight){
                 transform.position += moveBy;
-                // print($"Zooming to {target}");
-                print($"Camera position: {transform.position}");
+                // print($"Camera position: {transform.position}");
+            }
         }
     }
 

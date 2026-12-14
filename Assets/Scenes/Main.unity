@@ -285,6 +285,7 @@ GameObject:
   m_Component:
   - component: {fileID: 385720831}
   - component: {fileID: 385720830}
+  - component: {fileID: 385720832}
   m_Layer: 0
   m_Name: Tiles
   m_TagString: Untagged
@@ -312,6 +313,7 @@ MonoBehaviour:
   width: 10
   height: 10
   gap: 0
+  tiles: []
 --- !u!4 &385720831
 Transform:
   m_ObjectHideFlags: 0
@@ -327,6 +329,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &385720832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 385720829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c69edd12b7a25ac2e9c48415ccf238b8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  cam: {fileID: 135550651}
 --- !u!1 &1694867320
 GameObject:
   m_ObjectHideFlags: 0

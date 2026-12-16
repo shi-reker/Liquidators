@@ -207,7 +207,7 @@ Transform:
   m_GameObject: {fileID: 135550649}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5735764, y: 0, z: 0, w: 0.8191521}
-  m_LocalPosition: {x: 0, y: 10, z: 0}
+  m_LocalPosition: {x: 0, y: 8, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -306,6 +306,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   unitSpawner: {fileID: 1189908970}
+  corrManager: {fileID: 605745425}
   tile: {fileID: 187083512601580492, guid: 98c587c3095c13c87929e47a19e3cefc, type: 3}
   possibleTypes:
   - {fileID: 11400000, guid: 5d49157769d9f17abbe1777349826bbe, type: 2}
@@ -356,6 +357,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 605745424}
+  - component: {fileID: 605745425}
   m_Layer: 0
   m_Name: Corruption
   m_TagString: Untagged
@@ -378,6 +380,25 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &605745425
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605745423}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8d6663d5f02d864c3b038fe2cc5fc161, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  worldManager: {fileID: 385720830}
+  corrLayer: {fileID: 4293547316130264019, guid: b39fe6880e4007bb9b051160f1a4933e, type: 3}
+  possibleTypes:
+  - {fileID: 11400000, guid: f6da4762fc10d09d0a743a779274d649, type: 2}
+  - {fileID: 11400000, guid: db38cb82bb84047bb994332c454f24e2, type: 2}
+  - {fileID: 11400000, guid: 698f3e546ecc1ff5b8c2f431257a1cb2, type: 2}
+  - {fileID: 11400000, guid: eb2f929dc507c74a89dc568e7a2ba7fe, type: 2}
 --- !u!1 &1189908969
 GameObject:
   m_ObjectHideFlags: 0
@@ -408,6 +429,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   worldManager: {fileID: 385720830}
+  corrManager: {fileID: 605745425}
   unit: {fileID: 5156502560173708470, guid: d504aea1553f6926f809e1e74d928e3d, type: 3}
   possibleTypes:
   - {fileID: 11400000, guid: 9de420ca45692bd969a1064634663db7, type: 2}

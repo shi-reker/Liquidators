@@ -4,6 +4,7 @@ using System.Collections.Generic;
 public class World_Generator : MonoBehaviour
 {
     [SerializeField] Unit_Spawner unitSpawner;
+    [SerializeField] Corruption_Manager corrManager;
     [SerializeField] Tile tile;
     [SerializeField] Tile_base[] possibleTypes;
     [SerializeField] int width = 10;
@@ -14,6 +15,12 @@ public class World_Generator : MonoBehaviour
 
     public Tile[] tiles; // W x H
     public List<Tile> startCandidates = new List<Tile>();
+    // Pointy-top (startAngle 0): sides go E, NE, NW, W, SW, SE
+    static readonly Vector2Int[] pointyEven = { new(1,0), new(0,1), new(-1,1), new(-1,0), new(-1,-1), new(0,-1) };
+    static readonly Vector2Int[] pointyOdd  = { new(1,0), new(1,1), new(0,1),  new(-1,0), new(0,-1),  new(1,-1) };
+    // Flat-top (startAngle 30): sides go upper-right, up, upper-left, lower-left, down, lower-right
+    static readonly Vector2Int[] flatEven = { new(1,0), new(0,1), new(-1,0), new(-1,-1), new(0,-1), new(1,-1) };
+    static readonly Vector2Int[] flatOdd  = { new(1,1), new(0,1), new(-1,1), new(-1,0),  new(0,-1), new(1,0) };
 
     void Start(){
         tiles = new Tile[width * height];
@@ -45,20 +52,43 @@ public class World_Generator : MonoBehaviour
 
                 Tile newTile = Instantiate(tile, transform);
                 newTile.transform.localPosition = pos;
-                newTile.name = $"newTile {col},{row}";
-                tiles[col + row * height] = newTile;
+                // newTile.name = $"newTile {col},{row}";
+                newTile.coord = new Vector2Int(col, row);
+                tiles[col + row * width] = newTile;
 
                 var sides = new Tile_base[6];
                 for (int i = 0; i < 6; i++)
                     sides[i] = possibleTypes[UnityEngine.Random.Range(0, possibleTypes.Length)];
                 newTile.Setup(possibleTypes[UnityEngine.Random.Range(0, possibleTypes.Length)], sides);
+                
                 if(newTile.Center.type == Tile_base.TileType.PLAINS){
                     startCandidates.Add(newTile);
                 }
+
+                corrManager.Setup(newTile);
             }
         }
+
+        LinkNeighbors(pointyTop);
         
-        Tile firstTile = startCandidates[UnityEngine.Random.Range(0, startCandidates.Count-1)];
+        Tile firstTile = startCandidates[UnityEngine.Random.Range(0, startCandidates.Count)];
         unitSpawner.Setup(firstTile);
+    }
+
+    Tile GetTile(int col, int row){
+        if (col < 0 || col >= width || row < 0 || row >= height) return null;
+        return tiles[col + row * width];
+    }
+
+    void LinkNeighbors(bool pointyTop){
+        foreach (Tile t in tiles){
+            int col = t.coord.x, row = t.coord.y;
+            Vector2Int[] offsets = pointyTop
+                ? (row % 2 == 0 ? pointyEven : pointyOdd)
+                : (col % 2 == 0 ? flatEven : flatOdd);
+
+            for (int i = 0; i < 6; i++)
+                t.neighbors[i] = GetTile(col + offsets[i].x, row + offsets[i].y);
+        }
     }
 }

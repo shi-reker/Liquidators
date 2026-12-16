@@ -4,6 +4,7 @@ using System.Collections.Generic;
 public class Unit_Spawner : MonoBehaviour{
 
     [SerializeField] World_Generator worldManager;
+    [SerializeField] Corruption_Manager corrManager;
     [SerializeField] Unit unit;
     [SerializeField] Unit_base[] possibleTypes;
 
@@ -19,6 +20,19 @@ public class Unit_Spawner : MonoBehaviour{
     public void SpawnUnit(Tile tile, Unit_base unitType = null){
         if (unitType == null || tile == null)
             return;
+
+        if (tile.isCorrupted && unitType.type == Unit_base.UnitType.NOBLE){
+            corrManager.DestroyCorruption(tile);
+            foreach (Tile n in tile.neighbors){
+                if (n != null && n.isCorrupted){
+                    corrManager.DestroyCorruption(n);
+                }
+            }
+        }
+
+        else if (tile.isCorrupted){
+            return;
+        }
         
         Unit newUnit = Instantiate(unitType.model, tile.transform);
         newUnit.transform.localPosition = new Vector3(0, 0.13f, 0);

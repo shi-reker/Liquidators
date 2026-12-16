@@ -6,7 +6,7 @@ public class Tile : MonoBehaviour{
 
     [Header("Layout (used by Arrange Slots)")]
     [SerializeField] float sideRadius = 0.7f;   // distance from center to side slots
-    [SerializeField] float slotHeight = 0.512f;  // just above the top face of your hex
+    [SerializeField] float slotHeight = 0.12f;  // just above the top face of your hex
     [SerializeField] float startAngle = 0f;     // 0 for pointy-top, 30 for flat-top
 
     [Header("Highlight")]
@@ -16,10 +16,12 @@ public class Tile : MonoBehaviour{
 
     public Tile_base Center { get; private set; }
     public Tile_base[] Sides { get; private set; } = new Tile_base[6];
+    public Tile[] neighbors { get; } = new Tile[6];
     public Unit currentUnit { get; set; } = null;
+    public Vector2Int coord { get; set; }
+    public bool isCorrupted { get; set; } = true;
 
-    void Awake()
-    {
+    void Awake(){
         BuildOutline();
         SetHighlighted(false);
     }

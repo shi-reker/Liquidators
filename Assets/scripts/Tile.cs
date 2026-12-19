@@ -17,9 +17,10 @@ public class Tile : MonoBehaviour{
     public Tile_base Center { get; private set; }
     public Tile_base[] Sides { get; private set; } = new Tile_base[6];
     public Tile[] neighbors { get; } = new Tile[6];
-    public Unit currentUnit { get; set; } = null;
-    public Vector2Int coord { get; set; }
-    public bool isCorrupted { get; set; } = true;
+    public Unit currentUnit = null;
+    public Vector2Int coord;
+    public bool isCorrupted = true;
+    public bool hasResource = false;
 
     void Awake(){
         BuildOutline();

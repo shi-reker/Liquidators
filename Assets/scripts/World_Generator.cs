@@ -5,6 +5,7 @@ public class World_Generator : MonoBehaviour
 {
     [SerializeField] Unit_Spawner unitSpawner;
     [SerializeField] Corruption_Manager corrManager;
+    [SerializeField] Resource_Manager resManager;
     [SerializeField] Tile tile;
     [SerializeField] Tile_base[] possibleTypes;
     [SerializeField] int width = 10;
@@ -24,6 +25,8 @@ public class World_Generator : MonoBehaviour
 
     void Start(){
         tiles = new Tile[width * height];
+        resManager.nodes = new Resource[(int)(width * height * resManager.resourceDensity)];
+        int nRes = resManager.nodes.Length;
 
         // Spawn one tile for measurement
         Tile probe = Instantiate(tile, transform);
@@ -71,6 +74,13 @@ public class World_Generator : MonoBehaviour
 
         LinkNeighbors(pointyTop);
         
+        Tile[] tilesWithResources = new Tile[nRes];
+        for (int i = 0; i < nRes; i++){
+            int index = UnityEngine.Random.Range(0, tiles.Length);
+            tilesWithResources[i] = tiles[index];
+        }
+        
+        resManager.Setup(tilesWithResources);
         Tile firstTile = startCandidates[UnityEngine.Random.Range(0, startCandidates.Count)];
         unitSpawner.Setup(firstTile);
     }

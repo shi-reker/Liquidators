@@ -16,5 +16,6 @@ MonoBehaviour:
   model: {fileID: 6193200933332592758, guid: 551891156f35553639ca94b56d3b860d, type: 3}
   tint: {r: 0.20054497, g: 0, b: 0.7264151, a: 1}
   power: 1
-  level: 1
   type: 1
+  materials: 060000000100000002000000
+  costs: 140000001000000018000000

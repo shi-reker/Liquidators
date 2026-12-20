@@ -10,7 +10,7 @@ public class Corruption : MonoBehaviour{
         SpriteRenderer texture = GetComponent<SpriteRenderer>();
         
         currentTile = tile;
-        currentTileType = tile.Center.type;
+        currentTileType = tile.center.type;
         level = type.level;
 
         if (type.sprite != null){

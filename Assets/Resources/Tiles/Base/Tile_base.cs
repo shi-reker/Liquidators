@@ -7,5 +7,4 @@ public class Tile_base : ScriptableObject{
     public TileType type;
     public Sprite sprite;
     public Color tint = Color.white;
-    public int value; // add whatever gameplay data you need
 }

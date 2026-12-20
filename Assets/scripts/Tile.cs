@@ -2,6 +2,8 @@ using UnityEngine;
 
 public class Tile : MonoBehaviour{
     
+    [Header("Sections")]
+    [SerializeField] SpriteRenderer centerSlot;
     [SerializeField] SpriteRenderer[] sideSlots = new SpriteRenderer[6];
 
     [Header("Layout (used by Arrange Slots)")]
@@ -12,10 +14,9 @@ public class Tile : MonoBehaviour{
     [Header("Highlight")]
     [SerializeField] LineRenderer outline;
     [SerializeField] float outlineRadius = 0.7f;
-    [SerializeField] SpriteRenderer centerSlot;
 
-    public Tile_base Center { get; private set; }
-    public Tile_base[] Sides { get; private set; } = new Tile_base[6];
+    public Tile_base center { get; private set; }
+    public Tile_base[] sides { get; private set; } = new Tile_base[6];
     public Tile[] neighbors { get; } = new Tile[6];
     public Unit currentUnit = null;
     public Vector2Int coord;
@@ -28,11 +29,11 @@ public class Tile : MonoBehaviour{
     }
     
     public void Setup(Tile_base center, Tile_base[] sides){
-        Center = center;
+        this.center = center;
         Apply(centerSlot, center);
         
         for (int i = 0; i < sideSlots.Length; i++){
-            Sides[i] = sides[i];
+            this.sides[i] = sides[i];
             Apply(sideSlots[i], sides[i]);
         }
     }

@@ -64,7 +64,7 @@ public class World_Generator : MonoBehaviour
                     sides[i] = possibleTypes[UnityEngine.Random.Range(0, possibleTypes.Length)];
                 newTile.Setup(possibleTypes[UnityEngine.Random.Range(0, possibleTypes.Length)], sides);
                 
-                if(newTile.Center.type == Tile_base.TileType.PLAINS){
+                if(newTile.center.type == Tile_base.TileType.PLAINS){
                     startCandidates.Add(newTile);
                 }
 

@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class Tile_Selector : MonoBehaviour
 {
     [SerializeField] Camera cam;
+    [SerializeField] Unit_Spawner spawnController;
     Tile selected;
 
     void Awake(){
@@ -24,9 +25,15 @@ public class Tile_Selector : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit info))
             hit = info.collider.GetComponentInParent<Tile>(); // collider may be on the root or a child
         
+        if (spawnController.IsPlacing){
+            spawnController.OnTileClicked(hit); // hit may be null → cancels
+            return;
+        }
+        
         if (hit == selected && selected != null){
             selected.SetHighlighted(false);
             selected.OnSelected(Vector3.down);
+            spawnController.OnUnitDeselected();
             selected = null; // clicking the same tile deselects
             return;
         }
@@ -41,6 +48,9 @@ public class Tile_Selector : MonoBehaviour
         if (selected != null){
             selected.SetHighlighted(true);
             selected.OnSelected(Vector3.up);
+            if (hit.currentUnit != null){
+                spawnController.OnUnitSelected(hit.currentUnit);
+            }
         }
     }
 }

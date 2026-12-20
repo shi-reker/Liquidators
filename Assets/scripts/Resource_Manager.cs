@@ -1,19 +1,20 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 public class Resource_Manager : MonoBehaviour{
     [SerializeField] World_Generator worldManager;
     [SerializeField] Resource node;
     [SerializeField] Res_base[] possibleTypes;
-    [System.NonSerialized] public Dictionary<Res_base.ResType, int> ownedResources;
+    [NonSerialized] public Dictionary<Res_base.ResType, int> ownedResources = new();
     public float resourceDensity = 0.1f; // % of the tiles that will become resource nodes
     public Resource[] nodes; // Fixed size. Some % of all the tiles will be set to resource nodes at start
     public List<Resource> open = new List<Resource>();
     public List<Resource> locked = new List<Resource>();
     public List<Resource> onCooldown = new List<Resource>();
+    public event Action ResourceOperated;
 
     public void Setup(Tile[] canditates){
-        ownedResources = new Dictionary<Res_base.ResType, int>();
         foreach (Tile tile in canditates){
             if (tile == null)
                 continue;
@@ -45,11 +46,28 @@ public class Resource_Manager : MonoBehaviour{
         else{
             ownedResources.Add(type, amount);
         }
+        ResourceOperated?.Invoke();
     }
 
     public void subtractResource(Res_base.ResType type, int amount){
-        if (ownedResources.ContainsKey(type)){
-            ownedResources[type] -= amount;
+        ownedResources[type] -= amount;
+        ResourceOperated?.Invoke();
+    }
+
+    public bool TrySpend(Unit_base unitType){
+        if (!CanAfford(unitType))
+            return false;
+        foreach (Res_base.ResType res in unitType.materials){
+            ownedResources[res] -= unitType.costs[Array.IndexOf(unitType.materials, res)];
         }
+        return true;
+    }
+
+    public bool CanAfford(Unit_base unitType){
+        foreach (Res_base.ResType res in unitType.materials){
+            if (!ownedResources.ContainsKey(res) || ownedResources[res] < unitType.costs[Array.IndexOf(unitType.materials, res)])
+                return false;
+        }
+        return true;
     }
 }

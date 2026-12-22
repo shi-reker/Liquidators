@@ -10,10 +10,11 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 5298a7705a125f8b5872512c47460c35, type: 3}
-  m_Name: Chaos
+  m_Name: Ruin
   m_EditorClassIdentifier: Assembly-CSharp::Corrupt_Base
-  displayName: Chaos
-  type: 3
+  displayName: Ruin
+  type: 2
   sprite: {fileID: 0}
-  tint: {r: 0.38879782, g: 0.16273585, b: 0.5, a: 1}
+  tint: {r: 0.12130654, g: 0.8867924, b: 0.32252005, a: 1}
   level: 1
+  reqUnit: 1

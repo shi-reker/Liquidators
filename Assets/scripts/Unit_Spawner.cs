@@ -63,7 +63,7 @@ public class Unit_Spawner : MonoBehaviour{
     }
 
     public void OnUnitSelected(Unit u){
-        if (u.type.type != Unit_base.UnitType.NOBLE) return;
+        if (u.type != Unit_base.UnitType.NOBLE) return;
         nobleTile = u.currentTile;
         panel.Show();
     }

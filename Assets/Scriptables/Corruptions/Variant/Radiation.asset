@@ -17,3 +17,4 @@ MonoBehaviour:
   sprite: {fileID: 0}
   tint: {r: 0.3489878, g: 0.9245283, b: 0.17880027, a: 1}
   level: 1
+  reqUnit: 2

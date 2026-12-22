@@ -18,17 +18,17 @@ public class Corruption_Manager : MonoBehaviour{
         Corruption newCorruption = Instantiate(corrLayer, tile.transform);
         newCorruption.transform.localPosition = new Vector3(0, 0.14f, 0);
         newCorruption.type = corruptionType;
-        newCorruption.Setup(tile);
+        newCorruption.Setup(tile, this);
+        tile.corr = newCorruption;
         // tile.currentCorruption = newCorruption;
     }
     public void DestroyCorruption(Tile tile){
         if (tile == null || tile.transform.childCount == 0)
             return;
         
-        Corruption corr = tile.transform.GetComponentInChildren<Corruption>();
-        if (corr != null){
-            Destroy(corr.gameObject);
+        if (tile.corr != null){
+            tile.isCorrupted = false;
+            Destroy(tile.corr.gameObject);
         }
-        tile.isCorrupted = false;
     }
 }

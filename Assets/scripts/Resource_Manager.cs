@@ -56,6 +56,7 @@ public class Resource_Manager : MonoBehaviour{
 
     public void subtractResource(Res_base.ResType type, int amount){
         ownedResources[type] -= amount;
+        display.UpdateDisplay(type, ownedResources[type]);
         ResourceOperated?.Invoke();
     }
 
@@ -63,7 +64,7 @@ public class Resource_Manager : MonoBehaviour{
         if (!CanAfford(unitType))
             return false;
         foreach (Res_base.ResType res in unitType.materials){
-            ownedResources[res] -= unitType.costs[Array.IndexOf(unitType.materials, res)];
+            subtractResource(res, unitType.costs[Array.IndexOf(unitType.materials, res)]);
         }
         return true;
     }

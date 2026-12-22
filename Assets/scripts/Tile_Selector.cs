@@ -34,6 +34,8 @@ public class Tile_Selector : MonoBehaviour
             selected.SetHighlighted(false);
             selected.OnSelected(Vector3.down);
             spawnController.OnUnitDeselected();
+            if(selected.currentUnit)
+                selected.currentUnit.clearMoves();
             selected = null; // clicking the same tile deselects
             return;
         }
@@ -41,8 +43,22 @@ public class Tile_Selector : MonoBehaviour
         if (selected != null){
             selected.SetHighlighted(false);
             selected.OnSelected(Vector3.down);
-            if (selected.currentUnit != null && selected.currentUnit.type.type == Unit_base.UnitType.NOBLE){
-                spawnController.OnUnitDeselected();
+
+            if (selected.currentUnit != null){
+                if (selected.currentUnit.isMoving){
+                    if(selected.currentUnit.validMoves.Contains(hit)){
+                        selected.currentUnit.MoveUnit(hit);
+                        selected = null;
+                    }
+                    else
+                        selected.currentUnit.clearMoves();
+                    
+                    if(selected.currentUnit.type == Unit_base.UnitType.NOBLE){
+                        spawnController.OnUnitDeselected();
+                    }
+                    
+                    return;
+                }
             }
         }
         
@@ -51,8 +67,12 @@ public class Tile_Selector : MonoBehaviour
         if (selected != null){
             selected.SetHighlighted(true);
             selected.OnSelected(Vector3.up);
-            if (selected.currentUnit != null && selected.currentUnit.type.type == Unit_base.UnitType.NOBLE){
-                spawnController.OnUnitSelected(selected.currentUnit);
+
+            if (selected.currentUnit != null){
+                selected.currentUnit.CheckMove();
+                if(selected.currentUnit.type == Unit_base.UnitType.NOBLE){
+                    spawnController.OnUnitSelected(selected.currentUnit);
+                }
             }
         }
     }

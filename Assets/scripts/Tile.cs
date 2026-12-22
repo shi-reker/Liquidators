@@ -19,6 +19,7 @@ public class Tile : MonoBehaviour{
     public Tile_base[] sides { get; private set; } = new Tile_base[6];
     public Tile[] neighbors { get; } = new Tile[6];
     public Unit currentUnit = null;
+    public Corruption corr = null;
     public Vector2Int coord;
     public bool isCorrupted = true;
     public bool hasResource = false;

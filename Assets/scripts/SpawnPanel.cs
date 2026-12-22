@@ -13,10 +13,8 @@ public class SpawnPanel : MonoBehaviour
     public event Action<Unit_base> UnitChosen;
     readonly List<Unit_Button> buttons = new();
 
-    void Start()
-    {
-        foreach (Unit_base type in unitTypes)
-        {
+    void Start(){
+        foreach (Unit_base type in unitTypes){
             Unit_Button b = Instantiate(buttonPrefab, buttonParent);
             b.Init(type, t => UnitChosen?.Invoke(t));
             buttons.Add(b);

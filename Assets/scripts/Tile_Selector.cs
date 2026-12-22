@@ -41,6 +41,9 @@ public class Tile_Selector : MonoBehaviour
         if (selected != null){
             selected.SetHighlighted(false);
             selected.OnSelected(Vector3.down);
+            if (selected.currentUnit != null && selected.currentUnit.type.type == Unit_base.UnitType.NOBLE){
+                spawnController.OnUnitDeselected();
+            }
         }
         
         selected = hit; // clicking empty space deselects
@@ -48,8 +51,8 @@ public class Tile_Selector : MonoBehaviour
         if (selected != null){
             selected.SetHighlighted(true);
             selected.OnSelected(Vector3.up);
-            if (hit.currentUnit != null){
-                spawnController.OnUnitSelected(hit.currentUnit);
+            if (selected.currentUnit != null && selected.currentUnit.type.type == Unit_base.UnitType.NOBLE){
+                spawnController.OnUnitSelected(selected.currentUnit);
             }
         }
     }

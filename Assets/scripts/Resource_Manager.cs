@@ -1,11 +1,13 @@
 using UnityEngine;
 using System;
 using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
 
 public class Resource_Manager : MonoBehaviour{
     [SerializeField] World_Generator worldManager;
     [SerializeField] Resource node;
-    [SerializeField] Res_base[] possibleTypes;
+    [SerializeField] Res_Display display;
+    [SerializeField] public Res_base[] possibleTypes;
     [NonSerialized] public Dictionary<Res_base.ResType, int> ownedResources = new();
     public float resourceDensity = 0.1f; // % of the tiles that will become resource nodes
     public Resource[] nodes; // Fixed size. Some % of all the tiles will be set to resource nodes at start
@@ -21,6 +23,7 @@ public class Resource_Manager : MonoBehaviour{
             
             SpawnResource(tile, possibleTypes[0]);
         }
+        CheatResources();
     }
 
     public void SpawnResource(Tile tile, Res_base resourceType){
@@ -46,6 +49,8 @@ public class Resource_Manager : MonoBehaviour{
         else{
             ownedResources.Add(type, amount);
         }
+
+        display.UpdateDisplay(type, ownedResources[type]);
         ResourceOperated?.Invoke();
     }
 
@@ -69,5 +74,11 @@ public class Resource_Manager : MonoBehaviour{
                 return false;
         }
         return true;
+    }
+
+    void CheatResources(){
+        foreach(Res_base res in possibleTypes){
+            addResource(res.type, 99999);
+        }
     }
 }

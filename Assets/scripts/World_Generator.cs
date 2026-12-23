@@ -15,7 +15,9 @@ public class World_Generator : MonoBehaviour
     const float Sqrt3Over2 = 0.8660254f;
 
     public Tile[] tiles; // W x H
-    public List<Tile> startCandidates = new List<Tile>();
+    public List<Tile> clean = new();
+    public List<Tile> corrupted = new();
+
     // Pointy-top (startAngle 0): sides go E, NE, NW, W, SW, SE
     static readonly Vector2Int[] pointyEven = { new(1,0), new(0,1), new(-1,1), new(-1,0), new(-1,-1), new(0,-1) };
     static readonly Vector2Int[] pointyOdd  = { new(1,0), new(1,1), new(0,1),  new(-1,0), new(0,-1),  new(1,-1) };
@@ -25,6 +27,7 @@ public class World_Generator : MonoBehaviour
 
     void Start(){
         tiles = new Tile[width * height];
+        List<Tile> startCandidates = new();
         resManager.nodes = new Resource[(int)(width * height * resManager.resourceDensity)];
         int nRes = resManager.nodes.Length;
 
@@ -55,7 +58,6 @@ public class World_Generator : MonoBehaviour
 
                 Tile newTile = Instantiate(tile, transform);
                 newTile.transform.localPosition = pos;
-                // newTile.name = $"newTile {col},{row}";
                 newTile.coord = new Vector2Int(col, row);
                 tiles[col + row * width] = newTile;
 

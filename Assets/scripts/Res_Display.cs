@@ -33,7 +33,7 @@ public class Res_Display : MonoBehaviour{
         foreach(var (i, j) in resources){
             finalString.Append($"\n{i} {j}");
         }
-        print(finalString);
+        // print(finalString);
         TMP.text = finalString.ToString();
     }
 }

@@ -20,15 +20,16 @@ public class Corruption_Manager : MonoBehaviour{
         newCorruption.type = corruptionType;
         newCorruption.Setup(tile, this);
         tile.corr = newCorruption;
-        // tile.currentCorruption = newCorruption;
+        worldManager.corrupted.Add(tile);
     }
     public void DestroyCorruption(Tile tile){
-        if (tile == null || tile.transform.childCount == 0)
+        if (tile == null || tile.corr == null)
             return;
         
-        if (tile.corr != null){
-            tile.isCorrupted = false;
-            Destroy(tile.corr.gameObject);
-        }
+        var c = tile.corr;
+        tile.corr = null;
+        Destroy(c.gameObject);
+        worldManager.corrupted.Remove(tile);
+        worldManager.clean.Add(tile);
     }
 }

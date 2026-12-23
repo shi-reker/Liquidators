@@ -29,15 +29,22 @@ public class Unit_Spawner : MonoBehaviour{
         SpawnUnit(tile, possibleTypes[0]);
 
         int a = 0;
-        int b = 3;
-        if (tile.neighbors.Length < 3){
-            b = tile.neighbors.Length;
+        int b = 0;
+        foreach(Tile n in tile.neighbors){
+            if (n != null){
+                b++;
+                if(b>3){
+                    b = 3;
+                    break;
+                }
+            }
         }
         while (a < b){
-            Tile staringTile = tile.neighbors[Random.Range(0, tile.neighbors.Length)];
+            Tile staringTile = tile.neighbors[Random.Range(0, b)];
             if (staringTile != null && staringTile.currentUnit == null){
                 SpawnUnit(staringTile, possibleTypes[1]);
                 a++;
+                print(a);
             }
         }
     }
@@ -47,6 +54,7 @@ public class Unit_Spawner : MonoBehaviour{
             return;
 
         if (tile.isCorrupted){
+            print("tile is corr || no normal unit");
             if (unitType.type != Unit_base.UnitType.NOBLE)
                 return;
             corrManager.DestroyCorruption(tile);
@@ -60,6 +68,9 @@ public class Unit_Spawner : MonoBehaviour{
         Unit newUnit = Instantiate(unitType.model, tile.transform);
         newUnit.transform.localPosition = new Vector3(0, 0.13f, 0);
         newUnit.Setup(tile, unitType);
+        if(newUnit.type == Unit_base.UnitType.NOBLE)
+            newUnit.resManager = resources;
+        
         units.Add(newUnit);
         tile.currentUnit = newUnit;
     }
@@ -91,7 +102,7 @@ public class Unit_Spawner : MonoBehaviour{
 
     public void OnUnitDeselected(){
         CancelPlacing();
-        clearMoves();
+        ClearMoves();
         panel.Hide();
     }
 
@@ -107,7 +118,7 @@ public class Unit_Spawner : MonoBehaviour{
     }
 
     public void CheckMove(Unit u){
-        clearMoves();
+        ClearMoves();
         foreach (Tile n in u.currentTile.neighbors){
             if (n == null || n.currentUnit != null) continue;
 
@@ -147,7 +158,7 @@ public class Unit_Spawner : MonoBehaviour{
         validPlacements.Clear();
     }
 
-    void clearMoves(){
+    void ClearMoves(){
         foreach(Tile t in validMoves){
             t.SetHighlighted(false);
         }

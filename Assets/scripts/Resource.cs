@@ -3,14 +3,14 @@ using UnityEngine;
 public class Resource : MonoBehaviour{
     [SerializeField] public Res_base type;
     [SerializeField] public int quantity;
-    [SerializeField] public Tile tile;
-    public bool isHarvestable = true;
+    public Tile tile;
+    public bool isHarvestable => !tile.isCorrupted;
     public bool onCooldonw = false;
 
-    public void Setup(Tile tile, Res_base resourceType){
-        this.tile = tile;
+    public void Setup(Tile t, Res_base resourceType){
+        tile = t;
         type = resourceType;
         quantity = resourceType.quantity;
-        isHarvestable = !tile.isCorrupted;
+        t.resNode = this;
     }
 }

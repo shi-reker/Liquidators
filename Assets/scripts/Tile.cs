@@ -20,9 +20,10 @@ public class Tile : MonoBehaviour{
     public Tile[] neighbors { get; } = new Tile[6];
     public Unit currentUnit = null;
     public Corruption corr = null;
+    public Resource resNode = null;
     public Vector2Int coord;
-    public bool isCorrupted = true;
-    public bool hasResource = false;
+    public bool isCorrupted => corr != null;
+    public bool hasResource => resNode != null;
     public bool isSelected => outline.enabled;
 
     void Awake(){

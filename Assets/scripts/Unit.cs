@@ -21,6 +21,6 @@ public class Unit : MonoBehaviour{
             int id = System.Array.IndexOf(unitType.materials, res);
             materialCosts.Add(res, unitType.costs[id]);
         }
-        print(type);
+        // print(type);
     }
 }

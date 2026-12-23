@@ -1,5 +1,5 @@
-<DONE> Resources plus spawning (so there are real choices).
-<IN PROGRESS> Passive spread with telegraphing (so there's pressure).
-<TO DO> One win and one lose condition.
-<TO DO> World Generation Algorithm.
-<TO DO> Play it for 15 minutes. Is there a point where you're tense or choosing between two things you want? If not, fix that before adding mobs or fog.
+<Done> Resources plus spawning (so there are real choices).
+<Done> Passive spread with telegraphing (so there's pressure).
+<To Do> One win and one lose condition.
+<To Do> World Generation Algorithm.
+<To Do> Play it for 15 minutes. Is there a point where you're tense or choosing between two things you want? If not, fix that before adding mobs or fog.

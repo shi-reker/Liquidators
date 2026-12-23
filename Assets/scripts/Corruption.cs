@@ -8,6 +8,7 @@ public class Corruption : MonoBehaviour{
     public Tile currentTile;
     public Tile_base.TileType currentTileType;
     public int level;
+    int spreadThreshold = 100;
     Corruption_Manager manager;
     Dictionary<Tile, int> spreadCandidates = new();
 
@@ -26,7 +27,7 @@ public class Corruption : MonoBehaviour{
     }
 
     private void FixedUpdate() {
-        // TrySpread();
+        TrySpread();
     }
 
     public void ReqDestroy(){
@@ -34,26 +35,29 @@ public class Corruption : MonoBehaviour{
     }
 
     public void TrySpread(){
-        if (spreadCandidates.Count == 0) return;
         CheckCandidates();
-        foreach(var (i, j) in spreadCandidates){
-            spreadCandidates[i]++;
-            if(spreadCandidates[i] >= 100){
-                manager.SpawnCorruption(i, type);
-                spreadCandidates.Remove(i);
+        if (spreadCandidates.Count == 0) return;
+
+        foreach (Tile t in new List<Tile>(spreadCandidates.Keys)){
+            spreadCandidates[t]++;
+            if (spreadCandidates[t] >= spreadThreshold){
+                manager.SpawnCorruption(t, type);
+                spreadCandidates.Remove(t);
             }
         }
     }
 
     void CheckCandidates(){
-        foreach(Tile n in currentTile.neighbors){
-            if (n == null || spreadCandidates.ContainsKey(n) || n.isCorrupted) continue;
-            spreadCandidates.Add(n, 0);
+        // Drop candidates that are no longer valid
+        foreach (Tile t in new List<Tile>(spreadCandidates.Keys)){
+            if (t == null || t.currentUnit != null || t.isCorrupted)
+                spreadCandidates.Remove(t);
         }
-        foreach(var (key, val) in spreadCandidates){
-            if (!currentTile.neighbors.Contains(key) || key.currentUnit != null){
-                spreadCandidates.Remove(key);
-            }
+
+        // Add new ones
+        foreach (Tile n in currentTile.neighbors){
+            if (n == null || n.isCorrupted || n.currentUnit != null || spreadCandidates.ContainsKey(n)) continue;
+            spreadCandidates.Add(n, 0);
         }
     }
 }

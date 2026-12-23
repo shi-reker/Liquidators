@@ -44,7 +44,7 @@ public class Unit_Spawner : MonoBehaviour{
             if (staringTile != null && staringTile.currentUnit == null){
                 SpawnUnit(staringTile, possibleTypes[1]);
                 a++;
-                print(a);
+                // print(a);
             }
         }
     }
@@ -54,7 +54,7 @@ public class Unit_Spawner : MonoBehaviour{
             return;
 
         if (tile.isCorrupted){
-            print("tile is corr || no normal unit");
+            // print("tile is corr || no normal unit");
             if (unitType.type != Unit_base.UnitType.NOBLE)
                 return;
             corrManager.DestroyCorruption(tile);

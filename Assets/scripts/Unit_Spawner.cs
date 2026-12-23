@@ -13,9 +13,11 @@ public class Unit_Spawner : MonoBehaviour{
     public List<Unit> units = new List<Unit>();
     Tile nobleTile;
     Unit_base pending;
-    readonly List<Tile> valid = new();
+    readonly List<Tile> validPlacements = new();
+    readonly List<Tile> validMoves = new();
 
-    public bool IsPlacing => pending != null;
+    public bool isPlacing => pending != null;
+    public bool isMoving => validMoves.Count > 0 && !isPlacing;
 
     void Awake() => panel.UnitChosen += BeginPlacing;
     void OnDestroy() => panel.UnitChosen -= BeginPlacing;
@@ -62,14 +64,34 @@ public class Unit_Spawner : MonoBehaviour{
         tile.currentUnit = newUnit;
     }
 
+    public void MoveUnit(Unit u, Tile target){
+        if(!isMoving) return;
+
+        float h = u.transform.localPosition.y;
+        
+        u.currentTile.currentUnit = null;
+        target.currentUnit = u;
+        u.currentTile = target;
+        u.transform.SetParent(target.transform);
+        u.transform.localPosition = new Vector3(0, h, 0);
+
+        if (target.isCorrupted)
+            target.corr.ReqDestroy();
+        
+        CheckMove(u);
+    }
+
     public void OnUnitSelected(Unit u){
-        if (u.type != Unit_base.UnitType.NOBLE) return;
-        nobleTile = u.currentTile;
-        panel.Show();
+        if (u.type == Unit_base.UnitType.NOBLE){
+            nobleTile = u.currentTile;
+            panel.Show();
+        }
+        CheckMove(u);
     }
 
     public void OnUnitDeselected(){
         CancelPlacing();
+        clearMoves();
         panel.Hide();
     }
 
@@ -78,17 +100,41 @@ public class Unit_Spawner : MonoBehaviour{
         pending = type;
         foreach (Tile n in nobleTile.neighbors){
             if (n != null && n.currentUnit == null && !n.isCorrupted){
-                valid.Add(n);
+                validPlacements.Add(n);
                 n.SetHighlighted(true);
             }
         }
     }
 
-    public void OnTileClicked(Tile t){
-        if (t != null && valid.Contains(t) && resources.TrySpend(pending)){
+    public void CheckMove(Unit u){
+        clearMoves();
+        foreach (Tile n in u.currentTile.neighbors){
+            if (n == null || n.currentUnit != null) continue;
+
+            if (n.isCorrupted){
+                if (n.corr != null && n.corr.type.reqUnit == u.type && n.corr.level <= u.level){
+                    validMoves.Add(n);
+                    n.SetHighlighted(true);
+                }
+            }
+            else{
+                validMoves.Add(n);
+                n.SetHighlighted(true); // uncomment if you want free tiles highlighted too
+            }
+        }
+    }
+
+    public void OnTrySpawning(Tile t){
+        if (t != null && validPlacements.Contains(t) && resources.TrySpend(pending)){
             SpawnUnit(t, pending);
         }
         CancelPlacing();
+    }
+
+    public void OnTryMoving(Unit u, Tile t){
+        if (t != null && u != null && validMoves.Contains(t)){
+            MoveUnit(u, t);
+        }
     }
 
     public void CancelPlacing(){
@@ -97,7 +143,14 @@ public class Unit_Spawner : MonoBehaviour{
     }
 
     void ClearHighlights(){
-        foreach (Tile t in valid) t.SetHighlighted(false);
-        valid.Clear();
+        foreach (Tile t in validPlacements) t.SetHighlighted(false);
+        validPlacements.Clear();
+    }
+
+    void clearMoves(){
+        foreach(Tile t in validMoves){
+            t.SetHighlighted(false);
+        }
+        validMoves.Clear();
     }
 }

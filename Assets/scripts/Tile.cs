@@ -23,6 +23,7 @@ public class Tile : MonoBehaviour{
     public Vector2Int coord;
     public bool isCorrupted = true;
     public bool hasResource = false;
+    public bool isSelected => outline.enabled;
 
     void Awake(){
         BuildOutline();
@@ -64,11 +65,16 @@ public class Tile : MonoBehaviour{
     }
 
     public void OnSelected(Vector3 direction){
-        transform.position += direction * 0.1f;
+        Vector3 next = transform.position + direction * 0.1f;
+        
+        if (next.y >= 0 && next.y <= 0.1)
+            transform.position = next;
     }
 
-    public void SetHighlighted(bool on){
-        outline.enabled = on;
+    public void SetHighlighted(bool state){
+        if (isSelected == state)
+            return;
+        outline.enabled = state;
     }
 
     void BuildOutline(){

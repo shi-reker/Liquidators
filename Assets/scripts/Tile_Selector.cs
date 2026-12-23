@@ -25,17 +25,18 @@ public class Tile_Selector : MonoBehaviour
         if (Physics.Raycast(ray, out RaycastHit info))
             hit = info.collider.GetComponentInParent<Tile>(); // collider may be on the root or a child
         
-        if (spawnController.IsPlacing){
-            spawnController.OnTileClicked(hit); // hit may be null → cancels
+        if (spawnController.isPlacing){
+            spawnController.OnTrySpawning(hit); // hit may be null → cancels
             return;
+        }
+        if (spawnController.isMoving && selected != null && selected.currentUnit != null){
+            spawnController.OnTryMoving(selected.currentUnit, hit);
         }
         
         if (hit == selected && selected != null){
             selected.SetHighlighted(false);
             selected.OnSelected(Vector3.down);
             spawnController.OnUnitDeselected();
-            if(selected.currentUnit)
-                selected.currentUnit.clearMoves();
             selected = null; // clicking the same tile deselects
             return;
         }
@@ -43,23 +44,8 @@ public class Tile_Selector : MonoBehaviour
         if (selected != null){
             selected.SetHighlighted(false);
             selected.OnSelected(Vector3.down);
-
-            if (selected.currentUnit != null){
-                if (selected.currentUnit.isMoving){
-                    if(selected.currentUnit.validMoves.Contains(hit)){
-                        selected.currentUnit.MoveUnit(hit);
-                        selected = null;
-                    }
-                    else
-                        selected.currentUnit.clearMoves();
-                    
-                    if(selected.currentUnit.type == Unit_base.UnitType.NOBLE){
-                        spawnController.OnUnitDeselected();
-                    }
-                    
-                    return;
-                }
-            }
+            if (selected.currentUnit != null)
+                spawnController.OnUnitDeselected();
         }
         
         selected = hit; // clicking empty space deselects
@@ -67,13 +53,8 @@ public class Tile_Selector : MonoBehaviour
         if (selected != null){
             selected.SetHighlighted(true);
             selected.OnSelected(Vector3.up);
-
-            if (selected.currentUnit != null){
-                selected.currentUnit.CheckMove();
-                if(selected.currentUnit.type == Unit_base.UnitType.NOBLE){
-                    spawnController.OnUnitSelected(selected.currentUnit);
-                }
-            }
+            if (selected.currentUnit != null)
+                spawnController.OnUnitSelected(selected.currentUnit);
         }
     }
 }

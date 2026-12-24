@@ -8,12 +8,12 @@ public class Resource_Manager : MonoBehaviour{
     [SerializeField] Resource node;
     [SerializeField] Res_Display display;
     [SerializeField] public Res_base[] possibleTypes;
+    [SerializeField] public float resourceDensity = 0.1f; // % of the tiles that will become resource nodes
     [NonSerialized] public Dictionary<Res_base.ResType, int> ownedResources = new();
-    public float resourceDensity = 0.1f; // % of the tiles that will become resource nodes
-    public Resource[] nodes; // Fixed size. Some % of all the tiles will be set to resource nodes at start
-    public List<Resource> open = new List<Resource>();
-    public List<Resource> locked = new List<Resource>();
-    public List<Resource> onCooldown = new List<Resource>();
+    [NonSerialized] public Resource[] nodes; // Fixed size. Some % of all the tiles will be set to resource nodes at start
+    [NonSerialized] public List<Resource> open = new List<Resource>();
+    [NonSerialized] public List<Resource> locked = new List<Resource>();
+    [NonSerialized] public List<Resource> onCooldown = new List<Resource>();
     public event Action ResourceOperated;
 
     public void Setup(Tile[] canditates){

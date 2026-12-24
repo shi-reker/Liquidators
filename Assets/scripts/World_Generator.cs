@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 public class World_Generator : MonoBehaviour
@@ -11,12 +12,10 @@ public class World_Generator : MonoBehaviour
     [SerializeField] int width = 10;
     [SerializeField] int height = 10;
     [SerializeField] float gap = 0f; // the gap between each tile
-
+    [NonSerialized] public Tile[] tiles; // W x H
+    [NonSerialized] public List<Tile> clean = new();
+    [NonSerialized] public List<Tile> corrupted = new();
     const float Sqrt3Over2 = 0.8660254f;
-
-    public Tile[] tiles; // W x H
-    public List<Tile> clean = new();
-    public List<Tile> corrupted = new();
 
     // Pointy-top (startAngle 0): sides go E, NE, NW, W, SW, SE
     static readonly Vector2Int[] pointyEven = { new(1,0), new(0,1), new(-1,1), new(-1,0), new(-1,-1), new(0,-1) };

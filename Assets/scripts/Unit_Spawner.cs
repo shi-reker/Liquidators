@@ -1,4 +1,5 @@
 using UnityEngine;
+using System;
 using System.Collections.Generic;
 
 public class Unit_Spawner : MonoBehaviour{
@@ -9,8 +10,7 @@ public class Unit_Spawner : MonoBehaviour{
     [SerializeField] Unit unit;
     [SerializeField] Unit_base[] possibleTypes;
     [SerializeField] SpawnPanel panel;
-
-    public List<Unit> units = new List<Unit>();
+    [NonSerialized] public List<Unit> units = new List<Unit>();
     Tile nobleTile;
     Unit_base pending;
     readonly List<Tile> validPlacements = new();
@@ -30,9 +30,11 @@ public class Unit_Spawner : MonoBehaviour{
 
         int a = 0;
         int b = 0;
+        List<Tile> validNeighbors = new();
         foreach(Tile n in tile.neighbors){
             if (n != null){
                 b++;
+                validNeighbors.Add(n);
                 if(b>3){
                     b = 3;
                     break;
@@ -40,8 +42,8 @@ public class Unit_Spawner : MonoBehaviour{
             }
         }
         while (a < b){
-            Tile staringTile = tile.neighbors[Random.Range(0, b)];
-            if (staringTile != null && staringTile.currentUnit == null){
+            Tile staringTile = validNeighbors[UnityEngine.Random.Range(0, b)];
+            if (staringTile.currentUnit == null){
                 SpawnUnit(staringTile, possibleTypes[1]);
                 a++;
                 // print(a);

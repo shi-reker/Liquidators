@@ -405,6 +405,7 @@ GameObject:
   - component: {fileID: 385720831}
   - component: {fileID: 385720830}
   - component: {fileID: 385720832}
+  - component: {fileID: 385720833}
   m_Layer: 0
   m_Name: Tiles
   m_TagString: Untagged
@@ -439,7 +440,8 @@ MonoBehaviour:
   height: 10
   gap: 0
   tiles: []
-  startCandidates: []
+  clean: []
+  corrupted: []
 --- !u!4 &385720831
 Transform:
   m_ObjectHideFlags: 0
@@ -469,6 +471,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   cam: {fileID: 135550651}
   spawnController: {fileID: 1189908970}
+--- !u!114 &385720833
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 385720829}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b39ff06b85613ec3996a97ed3680a93e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  tileManager: {fileID: 385720830}
+  unitManager: {fileID: 1189908970}
+  corrManager: {fileID: 605745425}
+  resManager: {fileID: 1698913178}
 --- !u!1 &605745423
 GameObject:
   m_ObjectHideFlags: 0
@@ -520,6 +538,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: db38cb82bb84047bb994332c454f24e2, type: 2}
   - {fileID: 11400000, guid: 698f3e546ecc1ff5b8c2f431257a1cb2, type: 2}
   - {fileID: 11400000, guid: eb2f929dc507c74a89dc568e7a2ba7fe, type: 2}
+  corrs: []
 --- !u!1 &704838789
 GameObject:
   m_ObjectHideFlags: 0

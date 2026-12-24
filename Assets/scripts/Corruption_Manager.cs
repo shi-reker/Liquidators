@@ -1,9 +1,13 @@
 using UnityEngine;
+using System;
+using System.Collections.Generic;
 
 public class Corruption_Manager : MonoBehaviour{
     [SerializeField] World_Generator worldManager;
     [SerializeField] Corruption corrLayer;
     [SerializeField] Corrupt_Base[] possibleTypes;
+    [NonSerialized] public List<Corruption> corrs = new();
+    List<Corruption> borderCorrs = new();
 
     public void Setup(Tile tile){
         if (tile == null)
@@ -12,7 +16,7 @@ public class Corruption_Manager : MonoBehaviour{
         SpawnCorruption(tile, possibleTypes[0]);
     }
     public void SpawnCorruption(Tile tile, Corrupt_Base corruptionType){
-        if (tile == null || corruptionType == null)
+        if (tile == null || corruptionType == null || tile.isCorrupted)
             return;
         
         Corruption newCorruption = Instantiate(corrLayer, tile.transform);
@@ -20,7 +24,10 @@ public class Corruption_Manager : MonoBehaviour{
         newCorruption.type = corruptionType;
         newCorruption.Setup(tile, this);
         tile.corr = newCorruption;
+        
         worldManager.corrupted.Add(tile);
+        corrs.Add(newCorruption);
+        DetectBorders();
     }
     public void DestroyCorruption(Tile tile){
         if (tile == null || tile.corr == null)
@@ -28,8 +35,44 @@ public class Corruption_Manager : MonoBehaviour{
         
         var c = tile.corr;
         tile.corr = null;
+        corrs.Remove(c);
+        if (borderCorrs.Contains(c)) borderCorrs.Remove(c);
         Destroy(c.gameObject);
         worldManager.corrupted.Remove(tile);
         worldManager.clean.Add(tile);
+        DetectBorders();
+    }
+
+    void FixedUpdate(){
+        TickSpread();
+    }
+
+    public void DetectBorders(){
+        foreach(Corruption c in corrs){
+            if(c == null){
+                if(borderCorrs.Contains(c))
+                    borderCorrs.Remove(c);
+                
+                continue;
+            }
+            
+            c.CheckCandidates();
+            if (borderCorrs.Contains(c)){
+                if (!c.isBorder)
+                    borderCorrs.Remove(c);
+            }
+            else{
+                if (c.isBorder)
+                    borderCorrs.Add(c);
+            }
+        }
+    }
+
+    public void TickSpread(){
+        foreach (Corruption c in borderCorrs.ToArray()){
+            // skip anything that was destroyed earlier in this same loop
+            if (c == null || c.currentTile.corr != c) continue;
+            c.TrySpread();
+        }
     }
 }

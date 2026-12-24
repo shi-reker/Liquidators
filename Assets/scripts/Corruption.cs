@@ -11,6 +11,7 @@ public class Corruption : MonoBehaviour{
     int spreadThreshold = 100;
     Corruption_Manager manager;
     Dictionary<Tile, int> spreadCandidates = new();
+    public bool isBorder => spreadCandidates.Count > 0;
 
     public void Setup(Tile tile, Corruption_Manager m){
         SpriteRenderer texture = GetComponent<SpriteRenderer>();
@@ -24,10 +25,7 @@ public class Corruption : MonoBehaviour{
             texture.sprite = type.sprite;
         }
         texture.color = type.tint;
-    }
-
-    private void FixedUpdate() {
-        TrySpread();
+        CheckCandidates();
     }
 
     public void ReqDestroy(){
@@ -35,7 +33,7 @@ public class Corruption : MonoBehaviour{
     }
 
     public void TrySpread(){
-        CheckCandidates();
+        // CheckCandidates();
         if (spreadCandidates.Count == 0) return;
 
         foreach (Tile t in new List<Tile>(spreadCandidates.Keys)){
@@ -47,14 +45,12 @@ public class Corruption : MonoBehaviour{
         }
     }
 
-    void CheckCandidates(){
-        // Drop candidates that are no longer valid
+    public void CheckCandidates(){
         foreach (Tile t in new List<Tile>(spreadCandidates.Keys)){
             if (t == null || t.currentUnit != null || t.isCorrupted)
                 spreadCandidates.Remove(t);
         }
 
-        // Add new ones
         foreach (Tile n in currentTile.neighbors){
             if (n == null || n.isCorrupted || n.currentUnit != null || spreadCandidates.ContainsKey(n)) continue;
             spreadCandidates.Add(n, 0);

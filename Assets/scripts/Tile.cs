@@ -23,7 +23,6 @@ public class Tile : MonoBehaviour{
     public Resource resNode = null;
     public Vector2Int coord;
     public bool isCorrupted => corr != null;
-    public bool hasResource => resNode != null;
     public bool isSelected => outline.enabled;
 
     void Awake(){

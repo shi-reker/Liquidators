@@ -2,16 +2,19 @@ using UnityEngine;
 using System;
 using System.Collections.Generic;
 
-public class World_Generator : MonoBehaviour
-{
+public class World_Generator : MonoBehaviour{
+    [Header("managers")]
     [SerializeField] Unit_Spawner unitSpawner;
     [SerializeField] Corruption_Manager corrManager;
     [SerializeField] Resource_Manager resManager;
+    
+    [Header("World Gen Params")]
     [SerializeField] Tile tile;
     [SerializeField] Tile_base[] possibleTypes;
     [SerializeField] int width = 10;
     [SerializeField] int height = 10;
     [SerializeField] float gap = 0f; // the gap between each tile
+    
     [NonSerialized] public Tile[] tiles; // W x H
     [NonSerialized] public List<Tile> clean = new();
     [NonSerialized] public List<Tile> corrupted = new();

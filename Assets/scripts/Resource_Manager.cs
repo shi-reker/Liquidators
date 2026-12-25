@@ -9,6 +9,7 @@ public class Resource_Manager : MonoBehaviour{
     [SerializeField] Res_Display display;
     [SerializeField] public Res_base[] possibleTypes;
     [SerializeField] public float resourceDensity = 0.1f; // % of the tiles that will become resource nodes
+    [SerializeField] public float harvestRate = 1f;
     [NonSerialized] public Dictionary<Res_base.ResType, int> ownedResources = new();
     [NonSerialized] public Resource[] nodes; // Fixed size. Some % of all the tiles will be set to resource nodes at start
     [NonSerialized] public List<Resource> open = new List<Resource>();
@@ -32,12 +33,22 @@ public class Resource_Manager : MonoBehaviour{
         
         Resource newResource = Instantiate(node, tile.transform);
         newResource.transform.localPosition = new Vector3(0, 0.14f, 0);
-        newResource.Setup(tile, resourceType);
+        newResource.Setup(tile, resourceType, harvestRate);
         if (newResource.isHarvestable){
             open.Add(newResource);
         }
         else{
             locked.Add(newResource);
+        }
+    }
+
+    public void RegisterNode(bool state, Resource r){
+        if(state && !open.Contains(r)){
+            open.Add(r);
+        }
+
+        else if(!state && !locked.Contains(r)){
+            locked.Add(r);
         }
     }
 
@@ -74,6 +85,13 @@ public class Resource_Manager : MonoBehaviour{
                 return false;
         }
         return true;
+    }
+
+    void FixedUpdate(){
+        foreach(Resource res in open){
+            if (res.onCooldonw)
+                res.ReplenishResource();
+        }
     }
 
     void CheatResources(){

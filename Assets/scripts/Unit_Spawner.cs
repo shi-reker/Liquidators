@@ -10,7 +10,8 @@ public class Unit_Spawner : MonoBehaviour{
     [SerializeField] Unit unit;
     [SerializeField] Unit_base[] possibleTypes;
     [SerializeField] SpawnPanel panel;
-    [NonSerialized] public List<Unit> units = new List<Unit>();
+    [NonSerialized] public List<Unit> units = new();
+    [NonSerialized] public List<Unit> nobles = new();
     Tile nobleTile;
     Unit_base pending;
     readonly List<Tile> validPlacements = new();
@@ -51,6 +52,12 @@ public class Unit_Spawner : MonoBehaviour{
         }
     }
 
+    public void Tick(){
+        foreach(Unit u in nobles){
+            u.TryHarvest();
+        }
+    }
+
     public void SpawnUnit(Tile tile, Unit_base unitType = null){
         if (unitType == null || tile == null)
             return;
@@ -72,6 +79,7 @@ public class Unit_Spawner : MonoBehaviour{
         newUnit.Setup(tile, unitType);
         if(newUnit.type == Unit_base.UnitType.NOBLE)
             newUnit.resManager = resources;
+            nobles.Add(newUnit);
         
         units.Add(newUnit);
         tile.currentUnit = newUnit;

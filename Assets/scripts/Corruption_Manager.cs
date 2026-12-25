@@ -24,6 +24,8 @@ public class Corruption_Manager : MonoBehaviour{
         newCorruption.type = corruptionType;
         newCorruption.Setup(tile, this);
         tile.corr = newCorruption;
+        if (tile.resNode != null)
+            tile.resNode.ReqRegister(false);
         
         worldManager.corrupted.Add(tile);
         corrs.Add(newCorruption);
@@ -38,12 +40,16 @@ public class Corruption_Manager : MonoBehaviour{
         corrs.Remove(c);
         if (borderCorrs.Contains(c)) borderCorrs.Remove(c);
         Destroy(c.gameObject);
+        
         worldManager.corrupted.Remove(tile);
         worldManager.clean.Add(tile);
+        if (tile.resNode != null)
+            tile.resNode.ReqRegister(true);
+        
         DetectBorders();
     }
 
-    void FixedUpdate(){
+    public void Tick(){
         TickSpread();
     }
 

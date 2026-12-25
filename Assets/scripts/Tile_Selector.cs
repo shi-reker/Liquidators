@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-public class Tile_Selector : MonoBehaviour
-{
+public class Tile_Selector : MonoBehaviour{
     [SerializeField] Camera cam;
     [SerializeField] Unit_Spawner spawnController;
     Tile selected;
@@ -12,8 +11,7 @@ public class Tile_Selector : MonoBehaviour
         if (cam == null) cam = Camera.main;
     }
 
-    void Update()
-    {
+    public void Tick(){
         var mouse = Mouse.current;
         if (mouse == null || !mouse.leftButton.wasPressedThisFrame) return;
 

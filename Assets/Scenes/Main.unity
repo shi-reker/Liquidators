@@ -439,9 +439,6 @@ MonoBehaviour:
   width: 10
   height: 10
   gap: 0
-  tiles: []
-  clean: []
-  corrupted: []
 --- !u!4 &385720831
 Transform:
   m_ObjectHideFlags: 0
@@ -487,6 +484,7 @@ MonoBehaviour:
   unitManager: {fileID: 1189908970}
   corrManager: {fileID: 605745425}
   resManager: {fileID: 1698913178}
+  selector: {fileID: 385720832}
 --- !u!1 &605745423
 GameObject:
   m_ObjectHideFlags: 0
@@ -538,7 +536,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: db38cb82bb84047bb994332c454f24e2, type: 2}
   - {fileID: 11400000, guid: 698f3e546ecc1ff5b8c2f431257a1cb2, type: 2}
   - {fileID: 11400000, guid: eb2f929dc507c74a89dc568e7a2ba7fe, type: 2}
-  corrs: []
 --- !u!1 &704838789
 GameObject:
   m_ObjectHideFlags: 0
@@ -657,7 +654,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: eed44ad75e91fcc80a883d5f9409e8d4, type: 2}
   - {fileID: 11400000, guid: 7ba79292fef4268a5bcd03ef27aa9c91, type: 2}
   panel: {fileID: 1933242032}
-  units: []
 --- !u!4 &1189908971
 Transform:
   m_ObjectHideFlags: 0
@@ -1211,10 +1207,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7044f49b360e604d2acce6df72dd21fd, type: 2}
   - {fileID: 11400000, guid: ffd0f0e0a2868863ebedfab793b324d6, type: 2}
   resourceDensity: 0.1
-  nodes: []
-  open: []
-  locked: []
-  onCooldown: []
+  harvestRate: 1
 --- !u!4 &1698913179
 Transform:
   m_ObjectHideFlags: 0

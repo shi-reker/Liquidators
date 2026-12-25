@@ -23,4 +23,11 @@ public class Unit : MonoBehaviour{
         }
         // print(type);
     }
+
+    public void TryHarvest(){
+        if(currentTile == null || currentTile.resNode == null)
+            return;
+        
+        currentTile.resNode.HarvestResource(this);
+    }
 }

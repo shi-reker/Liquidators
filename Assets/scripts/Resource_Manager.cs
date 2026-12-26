@@ -34,6 +34,7 @@ public class Resource_Manager : MonoBehaviour{
         Resource newResource = Instantiate(node, tile.transform);
         newResource.transform.localPosition = new Vector3(0, 0.14f, 0);
         newResource.Setup(tile, resourceType, harvestRate);
+        newResource.manager = this;
         if (newResource.isHarvestable){
             open.Add(newResource);
         }

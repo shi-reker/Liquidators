@@ -37,7 +37,7 @@ public class Corruption : MonoBehaviour{
         if (spreadCandidates.Count == 0) return;
 
         foreach (Tile t in new List<Tile>(spreadCandidates.Keys)){
-            spreadCandidates[t]++;
+            spreadCandidates[t] += 20;
             if (spreadCandidates[t] >= spreadThreshold){
                 manager.SpawnCorruption(t, type);
                 spreadCandidates.Remove(t);

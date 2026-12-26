@@ -49,7 +49,7 @@ public class Tile : MonoBehaviour{
         slot.color = type.tint;
     }
 
-    // Right-click the component header in the Inspector to run this once, in the editor
+    // Right click the component header in the Inspector to run this once, in the editor
     [ContextMenu("Arrange Slots")]
     void ArrangeSlots(){
         centerSlot.transform.localPosition = new Vector3(0, slotHeight, 0);

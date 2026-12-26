@@ -7,5 +7,5 @@ public class Res_base : ScriptableObject{
     public ResType type;
     public Sprite sprite;
     public Color tint = Color.white;
-    public int quantity;
+    public int quantity = 100;
 }

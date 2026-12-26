@@ -86,6 +86,7 @@ public class World_Generator : MonoBehaviour{
         
         resManager.Setup(tilesWithResources);
         Tile firstTile = startCandidates[UnityEngine.Random.Range(0, startCandidates.Count)];
+        // print(firstTile == null);
         unitSpawner.Setup(firstTile);
     }
 
